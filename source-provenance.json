@@ -1,0 +1,66 @@
+{
+  "evaluation_protocol": "CrystalGenBench unified cohort, YIDSE v1",
+  "website_snapshot_sha256": "8c91d585e2f0444607ec6c4b01dec6555516d38b0270fd04e78d112d5dd942c4",
+  "evaluation_source": [
+    {
+      "path": "src/crystalgenbench/competitive_phase_hull.py",
+      "sha256": "8c191e9329a410332048f785f2381389b4f4d8e18b4ccab08fc6e46524df82f5"
+    },
+    {
+      "path": "src/crystalgenbench/crystoria_genbench_descriptors_v15.py",
+      "sha256": "078562abc3ac6a343d42159d639a63714447a83a2703b0085fa62a0f7bffc5f7"
+    },
+    {
+      "path": "src/crystalgenbench/crystoria_genbench_diversity_v8.py",
+      "sha256": "b0abdde3b3cafc1a3dfc14963323cb7841c5ba8e2293338ff3019214c1b88963"
+    },
+    {
+      "path": "src/crystalgenbench/crystoria_genbench_n2_fast.py",
+      "sha256": "d1a64d693dd26d87d5bfcc200faf651599832e8586da51b550da3bea67d51763"
+    },
+    {
+      "path": "src/crystalgenbench/crystoria_genbench_phonon_basis_v13.py",
+      "sha256": "ff6c14966e43f98280ebc00873b51b932f60dff2e18cce9767d2767ff7cc73c3"
+    },
+    {
+      "path": "src/crystalgenbench/crystoria_genbench_phonon_basis_v14.py",
+      "sha256": "63e7afc3cc6f76a57961f9fb4f67abc5254149007812057b7f47e7c2f19cb56f"
+    },
+    {
+      "path": "src/crystalgenbench/crystoria_genbench_protocol_v11.py",
+      "sha256": "4f5052432a2c40ce17198da4f048ac50cd9b2b965e63b225bc3ee752b55a7f52"
+    },
+    {
+      "path": "src/crystalgenbench/crystoria_genbench_prototype_audit.py",
+      "sha256": "a2d4bbdcc2bb6ed6105944aea60a827ddaa578119e99aa4ae7f96fd61655cd41"
+    },
+    {
+      "path": "src/crystalgenbench/genbench_completion_v1.py",
+      "sha256": "2889f3d5aee013c11890f7f52c9780487b01f888f97f3b4386c7cacd16743bcd"
+    },
+    {
+      "path": "src/crystalgenbench/genbench_offline_prototype_bank.py",
+      "sha256": "db6ccc91feac0433ac87838321385364cf7f916aa565c3bebac24748f3d20888"
+    },
+    {
+      "path": "src/crystalgenbench/genbench_training_orbits.py",
+      "sha256": "573d008c331dbf036d31c70e4991c7cbadf0d200552d15d27c08babcb767470e"
+    },
+    {
+      "path": "src/crystalgenbench/genbench_yidse_v1.py",
+      "sha256": "5e1c8511997e8cc422419b5cb068b3ea9c4a43539fa667d7b42adfc202ee786e"
+    },
+    {
+      "path": "src/crystalgenbench/phonon_gamma_policy.py",
+      "sha256": "315cbfe0ceb7633c7d53fbf4e8fcd71747f538573fdd503a43bd89536ec495e8"
+    },
+    {
+      "path": "src/crystalgenbench/phonon_screen.py",
+      "sha256": "5de445f2edca173a935b5ada070b6332d801326c87e426194aad58dc6e23f2a4"
+    },
+    {
+      "path": "src/genbench_synthesizability.py",
+      "sha256": "9ade961e5ad3c1b2a5b579b7796d61e3288c5a781adb50037d0a110aefb52f47"
+    }
+  ]
+}

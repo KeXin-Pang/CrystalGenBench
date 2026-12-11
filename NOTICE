@@ -1,0 +1,14 @@
+CrystalGenBench
+Copyright 2026 CrystalGenBench authors.
+
+Original CrystalGenBench software and documentation are licensed under the
+Apache License, Version 2.0. See LICENSE.
+
+The website includes Inter and Source Serif 4 font files. Their copyright
+notices and SIL Open Font License texts are included in
+website/dist/assets/fonts/inter-OFL.txt and
+website/dist/assets/fonts/source-serif-4-OFL.txt.
+
+The external generative models, pretrained property predictors, atomistic
+calculators and source datasets retain their respective licences. Model
+papers and implementation links are provided in the website Models index.

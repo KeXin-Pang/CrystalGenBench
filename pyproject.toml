@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crystalgenbench"
+version = "0.1.0"
+description = "Evaluation and reproducibility tools for CrystalGenBench"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+  {name = "Ke-Xin Pang"},
+  {name = "Ze-Feng Gao"},
+  {name = "Yan Gao"},
+  {name = "Zhong-Yi Lu"},
+]
+
+[project.urls]
+Repository = "https://github.com/KeXin-Pang/CrystalGenBench"
+Issues = "https://github.com/KeXin-Pang/CrystalGenBench/issues"
+
+[project.optional-dependencies]
+evaluation = [
+  "ase>=3.29,<4",
+  "numpy>=2,<3",
+  "orjson>=3,<4",
+  "phonopy>=4.2,<5",
+  "polars>=1,<2",
+  "pyarrow>=17",
+  "pymatgen==2026.5.4",
+  "pymatgen-core==2026.5.18",
+  "PyYAML>=6,<7",
+  "scipy>=1.16,<2",
+  "spglib>=2.7,<3",
+]
+synthesis = ["numpy>=2,<3", "torch>=2.6,<3"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+crystalgenbench-audit = "crystalgenbench.audit:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["genbench_synthesizability"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

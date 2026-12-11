@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use CrystalGenBench, please cite this software."
+type: software
+title: CrystalGenBench
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/KeXin-Pang/CrystalGenBench"
+authors:
+  - family-names: Pang
+    given-names: Ke-Xin
+  - family-names: Gao
+    given-names: Ze-Feng
+  - family-names: Gao
+    given-names: Yan
+  - family-names: Lu
+    given-names: Zhong-Yi

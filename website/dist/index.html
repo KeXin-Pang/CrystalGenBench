@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CrystalGenBench datasets, models and benchmark results.">
+  <meta name="theme-color" content="#ffffff">
+  <title>CrystalGenBench · Overview</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/benchmark-data.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="overview-chart.js"></script>
+  <script defer src="data/crystoria-distributions.js"></script>
+  <script defer src="dataset-charts.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="#overview">CrystalGenBench</a>
+      <nav aria-label="Main navigation">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#datasets">Datasets</a>
+        <a href="#models">Models</a>
+        <a href="#benchmarks">Benchmarks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="overview" class="shell section" data-view aria-labelledby="overview-title">
+      <h1 id="overview-title" class="sr-only">Overview</h1>
+      <div class="overview-logo">
+        <img src="assets/crystalgenbench-logo-wide.png" alt="CrystalGenBench" width="1774" height="887">
+      </div>
+      <div class="overview-layout">
+        <figure class="overview-figure" aria-labelledby="overview-chart-title">
+          <div class="overview-heading">
+            <h2 id="overview-chart-title">Discovery frontier</h2>
+            <div class="chart-mode" role="group" aria-label="Frontier horizontal axis">
+              <button type="button" data-frontier-mode="time" aria-pressed="true">Active time</button>
+              <button type="button" data-frontier-mode="date" aria-pressed="false">Paper date</button>
+            </div>
+          </div>
+          <div class="frontier-key">
+            <span class="frontier-line-key"><i aria-hidden="true"></i><span id="frontier-line-label">Best at each time budget</span></span>
+            <div class="frontier-colors" aria-label="Material yield colour scale">
+              <span>Yield (%)</span>
+              <div id="frontier-yield-scale" class="frontier-yield-scale"></div>
+              <div id="frontier-yield-ticks" class="frontier-yield-ticks"></div>
+            </div>
+            <div id="frontier-size-key" class="frontier-size-key"></div>
+          </div>
+          <div id="frontier-chart" class="frontier-chart"></div>
+          <figcaption id="frontier-detail" class="frontier-detail" aria-live="polite"></figcaption>
+        </figure>
+        <section aria-labelledby="overview-ranking-title">
+          <div class="overview-heading">
+            <h2 id="overview-ranking-title">YIDSE ranking</h2>
+            <a class="overview-link" href="#benchmarks">Benchmarks <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Overall ranking by YIDSE">
+            <table class="data-table overview-ranking">
+              <caption class="sr-only">Overall ranking by YIDSE</caption>
+              <thead id="overview-ranking-head"></thead>
+              <tbody id="overview-yidse"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div id="benchmarks" data-view hidden>
+      <section id="leaderboard" class="shell section" aria-labelledby="board-title">
+        <div class="section-heading">
+          <h1 id="board-title">Benchmarks</h1>
+          <a class="button button-outline" href="data/crystalgenbench-results.csv" download>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>
+            Download CSV
+          </a>
+        </div>
+        <div class="board">
+          <div id="metric-picker" class="metric-picker" role="group" aria-label="Evaluation metrics"></div>
+          <div class="board-toolbar">
+            <label class="search">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+              <input id="model-search" type="search" placeholder="Find a method" aria-label="Find a method" autocomplete="off">
+            </label>
+            <label class="select-wrap"><span class="sr-only">Method family</span>
+              <select id="family-filter"><option value="">All paradigms</option></select>
+            </label>
+            <div class="ranking-key" title="Relative performance within each metric across all thirteen methods. Shorter times score better.">
+              <span>Weaker</span><i id="ranking-color-scale" aria-hidden="true"></i><span>Stronger</span>
+            </div>
+            <span id="results-count" class="results-count" role="status"></span>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Model rankings">
+            <table id="ranking-table">
+              <caption class="sr-only">CrystalGenBench model rankings. Cell colours show relative performance within each metric.</caption>
+              <thead id="ranking-head"></thead>
+              <tbody id="ranking-body"></tbody>
+            </table>
+          </div>
+          <noscript><p class="board-note">Enable JavaScript to explore the leaderboard or download the results as CSV.</p></noscript>
+        </div>
+      </section>
+
+      <section id="compare" class="section compare-section" aria-labelledby="compare-title">
+        <div class="shell">
+          <div class="section-heading">
+            <h2 id="compare-title">Compare methods</h2>
+          </div>
+          <div class="comparison-layout">
+            <article class="panel plot-panel" aria-labelledby="plot-title">
+              <div class="panel-heading">
+                <h3 id="plot-title">Results across methods</h3>
+                <label class="select-wrap">
+                  <span class="sr-only">Chart axes</span>
+                  <select id="plot-mode">
+                    <option value="discovery">Yield vs new prototypes</option>
+                    <option value="time">Active time vs YIDSE</option>
+                    <option value="synthesis">N₁ vs N₂ synthesis pass</option>
+                  </select>
+                </label>
+              </div>
+              <div id="tradeoff-plot" class="tradeoff-plot"></div>
+              <div class="plot-legend"><span><i class="legend-dot learned-dot"></i> Learned model</span><span><i class="legend-dot baseline-dot"></i> TCS</span></div>
+              <p id="plot-details" class="plot-details" aria-live="polite"></p>
+            </article>
+            <article class="panel comparison-panel" aria-labelledby="scores-title">
+              <div class="panel-heading">
+                <h3 id="scores-title">Head-to-head</h3>
+                <label class="select-wrap"><span class="sr-only">Comparison metrics</span><select id="compare-metric"></select></label>
+              </div>
+              <div class="comparison-selects">
+                <label class="select-wrap compare-a"><span class="sr-only">First method</span><select id="compare-a"></select></label>
+                <label class="select-wrap compare-b"><span class="sr-only">Second method</span><select id="compare-b"></select></label>
+              </div>
+              <div id="comparison-values"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="models" class="shell section" data-view hidden aria-labelledby="models-title">
+      <div class="section-heading">
+        <h1 id="models-title">Models</h1>
+        <label class="select-wrap">
+          <span class="sr-only">Sort models</span>
+          <select id="model-order">
+            <option value="YIDSE">Highest YIDSE</option>
+            <option value="name">Model name</option>
+            <option value="parameters">Parameter count</option>
+          </select>
+        </label>
+      </div>
+      <div id="models-index" class="models-index"></div>
+    </section>
+
+    <section id="datasets" class="shell section" data-view hidden aria-labelledby="datasets-title">
+      <div class="section-heading">
+        <h1 id="datasets-title">Datasets</h1>
+        <div class="dataset-actions">
+          <label class="select-wrap">
+            <span class="sr-only">Crystoria split</span>
+            <select id="dataset-split">
+              <option value="all">All splits</option>
+              <option value="train">Training</option>
+              <option value="validation">Validation</option>
+              <option value="test">Test</option>
+            </select>
+          </label>
+          <a class="button" href="data/crystoria-distributions.csv" download>Distributions CSV</a>
+        </div>
+      </div>
+      <div class="dataset-figures">
+        <div>
+          <div class="coverage-summary">
+            <span id="dataset-scope" aria-live="polite"></span>
+            <div id="coverage-legend" class="coverage-legend"></div>
+          </div>
+          <figure class="coverage-figure">
+            <div class="panel-heading">
+              <h2 id="elements-title">Element distribution</h2>
+              <span id="element-coverage" class="coverage-count"></span>
+            </div>
+            <div id="periodic-table" class="periodic-table" role="group" aria-labelledby="elements-title"></div>
+            <figcaption id="element-detail" class="coverage-detail" aria-live="polite"></figcaption>
+          </figure>
+          <figure class="coverage-figure">
+            <div class="panel-heading">
+              <h2 id="space-groups-title">Space-group distribution</h2>
+              <span id="space-group-coverage" class="coverage-count"></span>
+            </div>
+            <div id="space-group-map" class="space-group-map" role="group" aria-labelledby="space-groups-title"></div>
+            <figcaption id="space-group-detail" class="coverage-detail" aria-live="polite"></figcaption>
+          </figure>
+        </div>
+        <div class="dataset-side">
+          <article class="panel" aria-labelledby="dataset-complexity-title">
+            <div class="panel-heading">
+              <h2 id="dataset-complexity-title">Complexity</h2>
+              <label class="select-wrap">
+                <span class="sr-only">Complexity property</span>
+                <select id="dataset-complexity">
+                  <option value="atoms">Primitive-cell atoms</option>
+                  <option value="components">Component count</option>
+                </select>
+              </label>
+            </div>
+            <div id="complexity-distribution" class="distribution-plot"></div>
+          </article>
+          <article class="panel" aria-labelledby="dataset-stability-title">
+            <div class="panel-heading">
+              <h2 id="dataset-stability-title">Stability</h2>
+              <label class="select-wrap">
+                <span class="sr-only">Stability property</span>
+                <select id="dataset-stability">
+                  <option value="hull">Energy above hull</option>
+                  <option value="frequency">Minimum phonon frequency</option>
+                </select>
+              </label>
+            </div>
+            <div id="stability-distribution" class="distribution-plot"></div>
+          </article>
+        </div>
+      </div>
+      <div class="dataset-layout dataset-tables">
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Crystoria</h2>
+            <a class="button" href="data/crystoria-splits.csv" download>Split CSV</a>
+          </div>
+          <table class="data-table">
+            <caption class="sr-only">Crystoria split counts</caption>
+            <thead><tr><th scope="col">Split</th><th scope="col">Structures</th></tr></thead>
+            <tbody id="dataset-splits"></tbody>
+          </table>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><h2>Evaluation cohorts</h2></div>
+          <table class="data-table">
+            <caption class="sr-only">Evaluation requests and qualified new materials summed over methods</caption>
+            <thead><tr><th scope="col">Cohort</th><th scope="col">Methods</th><th scope="col">Requests</th><th scope="col" title="Qualified new materials summed over methods">Qualified</th></tr></thead>
+            <tbody id="dataset-cohorts"></tbody>
+          </table>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="method-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div><p id="dialog-family" class="method-family"></p><h2 id="dialog-title"></h2></div>
+      <form method="dialog"><button class="icon-button" aria-label="Close method details" autofocus>×</button></form>
+    </div>
+    <div id="dialog-content"></div>
+    <div class="dialog-actions">
+      <button class="button button-outline" type="button" data-compare-slot="a">Compare as first method</button>
+      <button class="button button-primary" type="button" data-compare-slot="b">Compare as second method</button>
+    </div>
+  </dialog>
+</body>
+</html>
