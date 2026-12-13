@@ -41,7 +41,7 @@
     },
   };
   const yAxes = {
-    YIDSE: { label: "YIDSE (weighted classes/h)", step: 5 },
+    YESID: { label: "YESID (weighted classes/h)", step: 5 },
     Y: { label: "Material yield, Y (%)", step: 0.1, tickScale: 100 },
     I: { label: "Innovation, I (%)", step: 0.2, tickScale: 100 },
     D: { label: "Diversity, D", step: 0.05 },

@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#ffffff">
   <title>CrystalGenBench · Overview</title>
   <link rel="icon" href="favicon.ico?v=b1e94be8" sizes="16x16 32x32 48x48">
-  <link rel="stylesheet" href="styles.css?v=198aa193">
-  <script defer src="data/benchmark-data.js"></script>
-  <script defer src="app.js"></script>
-  <script defer src="overview-chart.js?v=203f4a56"></script>
+  <link rel="stylesheet" href="styles.css?v=1b8e950d">
+  <script defer src="data/benchmark-data.js?v=713fff98"></script>
+  <script defer src="app.js?v=72f51dbd"></script>
+  <script defer src="overview-chart.js?v=38d308d0"></script>
   <script defer src="data/crystoria-distributions.js"></script>
   <script defer src="dataset-charts.js"></script>
 </head>
@@ -25,6 +25,14 @@
         <a href="#models">Models</a>
         <a href="#benchmarks">Benchmarks</a>
       </nav>
+      <div class="resource-links">
+        <a href="https://github.com/KeXin-Pang/CrystalGenBench/releases/download/v0.1.0/CrystalGenBench_Source_Data.zip" title="Download Source Data (ZIP)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-3.5-3.5L8 10l3.5-3.5M2 10v4h12v-4"/></svg>Source Data
+        </a>
+        <a href="https://github.com/KeXin-Pang/CrystalGenBench" target="_blank" rel="noopener">GitHub
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -42,12 +50,12 @@
               <label class="select-wrap frontier-metric">
                 <span>Y-axis</span>
                 <select id="frontier-metric">
-                  <option value="YIDSE">YIDSE</option>
+                  <option value="YESID">YESID</option>
                   <option value="Y">Y · Yield</option>
+                  <option value="E">E · Efficiency</option>
+                  <option value="S">S · Synthesizability</option>
                   <option value="I">I · Innovation</option>
                   <option value="D">D · Diversity</option>
-                  <option value="S">S · Synthesizability</option>
-                  <option value="E">E · Efficiency</option>
                 </select>
               </label>
               <div class="chart-mode" role="group" aria-label="Frontier horizontal axis">
@@ -70,14 +78,14 @@
         </figure>
         <section aria-labelledby="overview-ranking-title">
           <div class="overview-heading">
-            <h2 id="overview-ranking-title">YIDSE ranking</h2>
+            <h2 id="overview-ranking-title">YESID ranking</h2>
             <a class="overview-link" href="#benchmarks">Benchmarks <span aria-hidden="true">→</span></a>
           </div>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Overall ranking by YIDSE">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Overall ranking by YESID">
             <table class="data-table overview-ranking">
-              <caption class="sr-only">Overall ranking by YIDSE</caption>
+              <caption class="sr-only">Overall ranking by YESID</caption>
               <thead id="overview-ranking-head"></thead>
-              <tbody id="overview-yidse"></tbody>
+              <tbody id="overview-yesid"></tbody>
             </table>
           </div>
         </section>
@@ -88,7 +96,7 @@
       <section id="leaderboard" class="shell section" aria-labelledby="board-title">
         <div class="section-heading">
           <h1 id="board-title">Benchmarks</h1>
-          <a class="button button-outline" href="data/crystalgenbench-results.csv" download>
+          <a class="button button-outline" href="data/crystalgenbench-results.csv?v=20e3a88f" download>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>
             Download CSV
           </a>
@@ -132,7 +140,7 @@
                   <span class="sr-only">Chart axes</span>
                   <select id="plot-mode">
                     <option value="discovery">Yield vs new prototypes</option>
-                    <option value="time">Active time vs YIDSE</option>
+                    <option value="time">Active time vs YESID</option>
                     <option value="synthesis">N₁ vs N₂ synthesis pass</option>
                   </select>
                 </label>
@@ -163,7 +171,7 @@
         <label class="select-wrap">
           <span class="sr-only">Sort models</span>
           <select id="model-order">
-            <option value="YIDSE">Highest YIDSE</option>
+            <option value="YESID">Highest YESID</option>
             <option value="name">Model name</option>
             <option value="parameters">Parameter count</option>
           </select>
@@ -243,7 +251,7 @@
       <div class="dataset-layout dataset-tables">
         <article class="panel">
           <div class="panel-heading">
-            <h2>Crystoria</h2>
+            <h2><a href="https://huggingface.co/datasets/kexinpang/Crystoria" target="_blank" rel="noopener">Crystoria ↗</a></h2>
             <a class="button" href="data/crystoria-splits.csv" download>Split CSV</a>
           </div>
           <table class="data-table">

@@ -33,6 +33,13 @@ def audit_results(path):
     ranking = []
     for row in rows:
         method = row["id"]
+        # Accept both the published column and the original v0.1.0 header.
+        if "YIDSE" in row:
+            if "YESID" in row:
+                check_close(row["YESID"], float(row["YIDSE"]), f"{method}/legacy score")
+            row["YESID"] = row["YIDSE"]
+        if "YESID" not in row:
+            raise ValueError(f"{method}: missing YESID")
         m, n, n1, n2, p, supported, thermo, joint = (
             int(row[key]) for key in ("M", "N", "n1", "n2", "P", "P_syn", "T", "TD")
         )
@@ -57,7 +64,7 @@ def audit_results(path):
         expected = {
             "Y": n / m, "I": p / n, "D": diversity, "S": supported / p, "E": m / hours,
             "YE": n / hours, "YIE": p / hours, "P_syn_per_hour": supported / hours,
-            "YIDSE": diversity * supported / hours, "t_eval_h": evaluation,
+            "YESID": diversity * supported / hours, "t_eval_h": evaluation,
             "t_h": hours, "TD_over_T": joint / thermo,
         }
         for group, size in (("n1", n1), ("n2", n2)):
@@ -67,11 +74,11 @@ def audit_results(path):
             expected[f"{group}_synthesis_fraction"] = passed / size
         for metric, value in expected.items():
             check_close(row[metric], value, f"{method}/{metric}")
-        ranking.append({"method": row["name"], "YIDSE": expected["YIDSE"]})
+        ranking.append({"method": row["name"], "YESID": expected["YESID"]})
 
-    by_score = sorted(ranking, key=lambda value: (-value["YIDSE"], value["method"]))
+    by_score = sorted(ranking, key=lambda value: (-value["YESID"], value["method"]))
     if ranking != by_score:
-        raise ValueError("The leaderboard is not sorted by descending YIDSE")
+        raise ValueError("The leaderboard is not sorted by descending YESID")
     return {"methods": len(rows), "requests": sum(int(row["M"]) for row in rows),
             "leaderboard": by_score}
 

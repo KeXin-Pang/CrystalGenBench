@@ -1,6 +1,5 @@
 {
-  "evaluation_protocol": "CrystalGenBench unified cohort, YIDSE v1",
-  "website_snapshot_sha256": "8c91d585e2f0444607ec6c4b01dec6555516d38b0270fd04e78d112d5dd942c4",
+  "evaluation_protocol": "CrystalGenBench YESID",
   "evaluation_source": [
     {
       "path": "src/crystalgenbench/competitive_phase_hull.py",
@@ -62,5 +61,14 @@
       "path": "src/genbench_synthesizability.py",
       "sha256": "9ade961e5ad3c1b2a5b579b7796d61e3288c5a781adb50037d0a110aefb52f47"
     }
-  ]
+  ],
+  "source_data": {
+    "CrystalGenBench_Source_Data.xlsx": "c9583af0293e2764d091a7fa1a6792c58fddfdea0a08bfe30b37640c2437dd9e",
+    "CrystalGenBench_Source_Data.zip": "a1395a1ec3b6cbb892a919b484eb9621b87966b4c0da2ba57d8d6db638c3e84a"
+  },
+  "website_inputs": {
+    "results": "20e3a88ffc63c68e8e92c4d54c4317487f927c659120392eac1b19ad4c510bfd",
+    "splits": "d0b652abbb516e04837732d7e6561e878fb6e7dd98066d7982065bf817a6d21b",
+    "model_metadata": "617a35c9f8e5e873fe60bb7d32cbb6c3557efa540a564b46606e33e829529cc9"
+  }
 }

@@ -11,8 +11,8 @@ const hours = seconds => (seconds / 3600).toFixed(2);
 const find = id => document.getElementById(id);
 
 const metrics = {
-  YIDSE: {
-    label: "YIDSE",
+  YESID: {
+    label: "YESID",
     unit: "Diversity-weighted synthesis-supported prototype classes per hour",
     format: decimal(2),
   },
@@ -37,6 +37,7 @@ const metrics = {
   B_comp: { label: "B components", detail: "Effective component counts", format: decimal(2) },
   YE: { label: "YE (mat./h)", detail: "Qualified materials/h", format: rate.format },
   YIE: { label: "YIE (classes/h)", detail: "New prototypes/h", format: rate.format },
+  P_syn_per_hour: { label: "Supported/h", detail: "Supported prototypes/h", format: rate.format },
   t_gen_h: { label: "Generate (h)", detail: "Generation time (h)", format: decimal(3), lower: true },
   relaxation_seconds: { label: "Relax (h)", detail: "Relaxation time (h)", format: hours, lower: true },
   hull_seconds: { label: "Hull (s)", detail: "Convex-hull calculation (s)", format: decimal(1), lower: true },
@@ -50,19 +51,19 @@ const metrics = {
   t_h: { label: "Total (h)", detail: "Total active time (h)", format: decimal(2), lower: true },
 };
 const views = {
-  YIDSE: { label: "YIDSE", columns: ["YIDSE", "Y", "I", "D", "S", "E"] },
+  YESID: { label: "YESID", columns: ["YESID", "Y", "E", "S", "I", "D"] },
   Y: { label: "Yield", columns: ["Y", "N", "T", "TD", "TD_over_T"] },
+  E: { label: "Efficiency", columns: ["E", "t_h", "t_gen_h", "relaxation_seconds", "phonon_seconds", "n1_seconds", "t_eval_h"] },
+  S: { label: "Synthesizability", columns: ["S", "P_syn", "P", "n1_synthesis_fraction", "n2_synthesis_fraction"] },
   I: { label: "Innovation", columns: ["I", "N", "n1", "n2", "P"] },
   D: { label: "Diversity", columns: ["D", "B_elem", "B_SG", "B_atom", "B_comp"] },
-  S: { label: "Synthesizability", columns: ["S", "P_syn", "P", "n1_synthesis_fraction", "n2_synthesis_fraction"] },
-  E: { label: "Efficiency", columns: ["E", "t_h", "t_gen_h", "relaxation_seconds", "phonon_seconds", "n1_seconds", "t_eval_h"] },
 };
 const metricColors = ["#440154", "#46327e", "#365c8d", "#277f8e", "#1fa187", "#4ac16d", "#a0da39", "#fde725"];
 const metricRanges = Object.fromEntries(Object.keys(metrics).map(key => {
   const values = methods.map(method => method[key]);
   return [key, [Math.min(...values), Math.max(...values)]];
 }));
-const state = { view: "YIDSE", metric: "YIDSE", ascending: false, inspected: null };
+const state = { view: "YESID", metric: "YESID", ascending: false, inspected: null };
 
 function escapeHtml(value) {
   const symbols = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -74,21 +75,21 @@ function methodButton(method) {
 }
 
 function renderOverview() {
-  const ranking = [...methods].sort((a, b) => b.YIDSE - a.YIDSE || a.name.localeCompare(b.name));
-  const columns = [...views.YIDSE.columns, "t_h"];
+  const ranking = [...methods].sort((a, b) => b.YESID - a.YESID || a.name.localeCompare(b.name));
+  const columns = [...views.YESID.columns, "t_h"];
   find("overview-ranking-head").innerHTML = `<tr>
     <th class="rank-col" scope="col">Rank</th>
     <th class="overview-method" scope="col">Method</th>
     ${columns.map(key => {
       const metric = metrics[key];
       const description = metric.unit || metric.detail;
-      return `<th scope="col" title="${escapeHtml(description)}"${key === "YIDSE" ? ' aria-sort="descending"' : ""}>${metric.label}</th>`;
+      return `<th scope="col" title="${escapeHtml(description)}"${key === "YESID" ? ' aria-sort="descending"' : ""}>${metric.label}</th>`;
     }).join("")}
   </tr>`;
-  find("overview-yidse").innerHTML = ranking.map((method, index) => `<tr class="${method.kind === "conventional" ? "overview-baseline" : ""}">
+  find("overview-yesid").innerHTML = ranking.map((method, index) => `<tr class="${method.kind === "conventional" ? "overview-baseline" : ""}">
     <td class="rank-col">${index + 1}</td>
     <th scope="row">${escapeHtml(method.name)}</th>
-    ${columns.map(key => `<td${key === "YIDSE" ? ' class="overview-score"' : ""}>${metrics[key].format(method[key])}</td>`).join("")}
+    ${columns.map(key => `<td${key === "YESID" ? ' class="overview-score"' : ""}>${metrics[key].format(method[key])}</td>`).join("")}
   </tr>`).join("");
 }
 
@@ -121,7 +122,7 @@ function renderLeaderboard() {
   const family = find("family-filter").value;
   const selected = state.metric;
   const metricColumns = views[state.view].columns;
-  const showFamily = state.view === "YIDSE";
+  const showFamily = state.view === "YESID";
   const lower = Boolean(metrics[selected].lower);
   const bestFirst = lower ? 1 : -1;
   const viewOrder = state.ascending ? 1 : -1;
@@ -203,8 +204,8 @@ function initFilters() {
 
 const comparisonViews = {
   ...views,
-  YIDSE: { label: "Overall", columns: ["YIDSE", "Y", "N", "P", "D", "P_syn", "t_gen_h", "t_eval_h", "t_h"] },
-  E: { label: "Discovery rates", columns: ["E", "YE", "YIE", "YIDSE", "t_gen_h", "t_eval_h", "t_h"] },
+  YESID: { label: "Overall", columns: ["YESID", "Y", "N", "P", "D", "P_syn", "t_gen_h", "t_eval_h", "t_h"] },
+  E: { label: "Discovery rates", columns: ["E", "YE", "YIE", "P_syn_per_hour", "YESID", "t_gen_h", "t_eval_h", "t_h"] },
   timing: {
     label: "Stage timing",
     columns: ["t_gen_h", "relaxation_seconds", "hull_seconds", "phonon_seconds", "n1_seconds",
@@ -244,7 +245,7 @@ function renderComparison(changedSlot = "a") {
     <caption class="sr-only">Head-to-head comparison of ${escapeHtml(a.name)} and ${escapeHtml(b.name)}</caption>
     <tbody>${columns.map(key => {
       const metric = metrics[key];
-      const label = key === "YIDSE" ? "YIDSE (weighted classes/h)" : metric.detail || metric.label;
+      const label = key === "YESID" ? "YESID (weighted classes/h)" : metric.detail || metric.label;
       const difference = (a[key] - b[key]) * (metric.lower ? -1 : 1);
       const aClass = difference > 0 ? "best" : "";
       const bClass = difference < 0 ? "best" : "";
@@ -268,14 +269,14 @@ const plotModes = {
   },
   time: {
     x: method => method.t_h,
-    y: method => method.YIDSE,
+    y: method => method.YESID,
     xLabel: "Total active time (h)",
-    yLabel: "YIDSE (weighted classes/h)",
+    yLabel: "YESID (weighted classes/h)",
     xTicks: [0, 1, 2, 3, 4, 5, 6],
     yTicks: [0, 5, 10, 15, 20, 25],
     xMax: 6,
     yMax: 26,
-    detail: method => `${method.t_h.toFixed(2)} h active time · ${method.YIDSE.toFixed(2)} weighted classes/h`,
+    detail: method => `${method.t_h.toFixed(2)} h active time · ${method.YESID.toFixed(2)} weighted classes/h`,
   },
   synthesis: {
     x: method => 100 * method.n1_synthesis_fraction,
@@ -380,15 +381,16 @@ function showMethod(id) {
   ];
   const derived = [
     ["Yield", metrics.Y.format(method.Y)],
+    ["Efficiency", metrics.E.format(method.E) + " requests/h"],
+    ["Synthesizability", metrics.S.format(method.S)],
     ["Innovation", metrics.I.format(method.I)],
     ["Diversity", metrics.D.format(method.D)],
-    ["Synthesizability", metrics.S.format(method.S)],
     ["N₁ predicted synthesis pass", percent.format(method.n1_synthesis_fraction)],
     ["N₂ predicted synthesis pass", percent.format(method.n2_synthesis_fraction)],
     ["Material discovery rate", `${rate.format(method.YE)} materials/h`],
     ["Novel-prototype discovery rate", `${rate.format(method.YIE)} classes/h`],
-    ["Request throughput", `${rate.format(method.E)} requests/h`],
-    ["YIDSE", `${method.YIDSE.toFixed(2)} weighted classes/h`],
+    ["Supported prototype rate", rate.format(method.P_syn_per_hour) + " classes/h"],
+    ["YESID", `${method.YESID.toFixed(2)} weighted classes/h`],
     ["Generation", `${method.t_gen_h.toFixed(3)} h`],
     ["Evaluation", `${method.t_eval_h.toFixed(2)} h`],
     ["Total active time", `${method.t_h.toFixed(2)} h`],
@@ -451,7 +453,7 @@ function renderModels() {
     return `<article class="model-entry">
       <div class="model-heading">
         <h2>${methodButton(method)}</h2>
-        <span class="model-score"><strong>${metrics.YIDSE.format(method.YIDSE)}</strong> YIDSE</span>
+        <span class="model-score"><strong>${metrics.YESID.format(method.YESID)}</strong> YESID</span>
       </div>
       <p class="model-backbone">${escapeHtml(model.paradigm)} · ${escapeHtml(model.backbone)}</p>
       <dl class="model-fields">

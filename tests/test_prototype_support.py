@@ -1,4 +1,3 @@
-import pytest
 from crystalgenbench.genbench_yidse_v1 import supported_classes
 
 

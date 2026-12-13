@@ -13,11 +13,13 @@ license-files = ["LICENSE", "NOTICE"]
 authors = [
   {name = "Ke-Xin Pang"},
   {name = "Ze-Feng Gao"},
-  {name = "Yan Gao"},
   {name = "Zhong-Yi Lu"},
+  {name = "Yan Gao"},
 ]
 
 [project.urls]
+Homepage = "https://crstalbench.cn/"
+"Source Data" = "https://github.com/KeXin-Pang/CrystalGenBench/tree/main/source-data"
 Repository = "https://github.com/KeXin-Pang/CrystalGenBench"
 Issues = "https://github.com/KeXin-Pang/CrystalGenBench/issues"
 
