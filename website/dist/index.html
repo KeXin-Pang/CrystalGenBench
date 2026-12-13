@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#ffffff">
   <title>CrystalGenBench · Overview</title>
   <link rel="icon" href="favicon.ico?v=b1e94be8" sizes="16x16 32x32 48x48">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=198aa193">
   <script defer src="data/benchmark-data.js"></script>
   <script defer src="app.js"></script>
-  <script defer src="overview-chart.js"></script>
+  <script defer src="overview-chart.js?v=203f4a56"></script>
   <script defer src="data/crystoria-distributions.js"></script>
   <script defer src="dataset-charts.js"></script>
 </head>
@@ -38,9 +38,22 @@
         <figure class="overview-figure" aria-labelledby="overview-chart-title">
           <div class="overview-heading">
             <h2 id="overview-chart-title">Discovery frontier</h2>
-            <div class="chart-mode" role="group" aria-label="Frontier horizontal axis">
-              <button type="button" data-frontier-mode="time" aria-pressed="true">Active time</button>
-              <button type="button" data-frontier-mode="date" aria-pressed="false">Paper date</button>
+            <div class="frontier-controls">
+              <label class="select-wrap frontier-metric">
+                <span>Y-axis</span>
+                <select id="frontier-metric">
+                  <option value="YIDSE">YIDSE</option>
+                  <option value="Y">Y · Yield</option>
+                  <option value="I">I · Innovation</option>
+                  <option value="D">D · Diversity</option>
+                  <option value="S">S · Synthesizability</option>
+                  <option value="E">E · Efficiency</option>
+                </select>
+              </label>
+              <div class="chart-mode" role="group" aria-label="Frontier horizontal axis">
+                <button type="button" data-frontier-mode="time" aria-pressed="true">Active time</button>
+                <button type="button" data-frontier-mode="date" aria-pressed="false">Paper date</button>
+              </div>
             </div>
           </div>
           <div class="frontier-key">

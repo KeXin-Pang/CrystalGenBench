@@ -100,6 +100,8 @@ button { background: transparent; }
 .overview-ranking td { font-variant-numeric: tabular-nums; }
 .overview-score { font-weight: 650; }
 .overview-baseline th[scope="row"] { color: var(--baseline); }
+.frontier-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.48rem; }
+.frontier-metric { gap: 0.32rem; font-size: 0.78rem; white-space: nowrap; }
 .chart-mode { display: flex; padding: 0.13rem; gap: 0.14rem; border: 1px solid var(--rule); border-radius: 0.3rem; }
 .chart-mode button { border: 0; padding: 0.24rem 0.44rem; border-radius: 0.17rem; font-size: 0.78rem; white-space: nowrap; }
 .chart-mode button[aria-pressed="true"] { background: var(--surface); font-weight: 620; }
@@ -140,6 +142,7 @@ button { background: transparent; }
 .select-wrap { position: relative; display: inline-flex; min-width: 0; align-items: center; }
 .select-wrap::after { content: ""; position: absolute; right: 0.63rem; width: 0.38rem; height: 0.38rem; border: solid var(--muted); border-width: 0 1.4px 1.4px 0; transform: translateY(-25%) rotate(45deg); pointer-events: none; }
 .select-wrap select { width: 100%; min-width: 0; height: 2rem; padding: 0.22rem 1.42rem 0.22rem 0.48rem; border: 1px solid var(--line); border-radius: 0.24rem; appearance: none; background: var(--page); font-size: 0.9rem; }
+.frontier-metric select { height: 1.86rem; font-size: 0.78rem; }
 .ranking-key { display: inline-flex; align-items: center; gap: 0.3rem; margin-left: auto; white-space: nowrap; font-size: 0.8rem; color: var(--muted); }
 .ranking-key i { width: 3.4rem; height: 0.4rem; border-radius: 0.08rem; }
 .results-count { margin-left: auto; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
