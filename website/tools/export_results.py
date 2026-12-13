@@ -4,17 +4,25 @@ from __future__ import annotations
 
 import argparse
 import csv
-from hashlib import sha256
-import io
+from hashlib import file_digest, sha256
 import json
 from pathlib import Path
 import shutil
 import tempfile
 import zipfile
 
-from crystalgenbench.audit import SIZES, audit_results
+from crystalgenbench.audit import SIZES, audit_distribution, audit_results
 
 ROOT = Path(__file__).resolve().parents[2]
+ELEMENT_SYMBOLS = (
+    "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar "
+    "K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr "
+    "Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe "
+    "Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf "
+    "Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th "
+    "Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs "
+    "Mt Ds Rg Cn Nh Fl Mc Lv Ts Og "
+).split()
 MODEL_REFERENCES = {
     "cdvae": {
         "paper": "https://arxiv.org/abs/2110.06197",
@@ -92,7 +100,6 @@ MODEL_REFERENCES = {
 }
 
 
-
 def read_csv(path):
     with path.open(encoding="utf-8", newline="") as stream:
         return list(csv.DictReader(stream))
@@ -164,20 +171,55 @@ def build(source: Path, destination: Path):
         writer.writerows(splits.items())
 
 
+def build_distributions(path: Path, destination: Path):
+    """Rebuild the Crystoria plots using the published distribution bins."""
+    audit_distribution(path)
+    distributions = {}
+    for row in read_csv(path):
+        metric = row["metric"]
+        bins = distributions.setdefault(row["split"], {}).setdefault(metric, [])
+        if row["category"]:
+            label = row["label"] if metric == "elements" else int(row["label"])
+            entry = {"category": int(row["category"]), "label": label}
+        else:
+            entry = {"lower": float(row["lower"]), "upper": float(row["upper"])}
+        entry.update(structures=int(row["structures"]), share=float(row["share"]))
+        bins.append(entry)
+
+    provenance = json.loads((ROOT / "source-provenance.json").read_text(encoding="utf-8"))
+    payload = {
+        "source_sha256": provenance["crystoria_inputs"],
+        "sizes": dict(sorted(SIZES.items())),
+        "element_symbols": ELEMENT_SYMBOLS,
+        "distributions": distributions,
+    }
+    destination.mkdir(parents=True, exist_ok=True)
+    encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    (destination / "crystoria-distributions.js").write_text(
+        f"window.CRYSTORIA_DISTRIBUTIONS = {encoded};\n", encoding="utf-8"
+    )
+    shutil.copyfile(path, destination / "crystoria-distributions.csv")
+
+
 def export(archive: Path, destination: Path):
     filename = "CrystalGenBench_Source_Data.zip"
     checksums = (ROOT / "source-data" / "SHA256SUMS").read_text().splitlines()
     expected = {name: digest for digest, name in (line.split() for line in checksums)}
-    payload = archive.read_bytes()
-    if sha256(payload).hexdigest() != expected[filename]:
+    with archive.open("rb") as stream:
+        digest = file_digest(stream, "sha256").hexdigest()
+    if digest != expected[filename]:
         raise ValueError("Source Data ZIP does not match this release")
-    with tempfile.TemporaryDirectory() as folder, zipfile.ZipFile(io.BytesIO(payload)) as z:
+    with tempfile.TemporaryDirectory() as folder, zipfile.ZipFile(archive) as z:
         source = Path(folder)
-        for key in ("figures/method-results.csv", "figures/fig1a-splits.csv", "tables/supp-table01.csv"):
+        for key in (
+            "figures/method-results.csv", "figures/fig1a-splits.csv",
+            "tables/supp-table01.csv", "supplementary/crystoria-distributions.csv",
+        ):
             path = source / key
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(z.read("CrystalGenBench_Source_Data/" + key))
         build(source, destination)
+        build_distributions(source / "supplementary/crystoria-distributions.csv", destination)
 
 
 if __name__ == "__main__":

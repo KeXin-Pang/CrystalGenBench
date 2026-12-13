@@ -64,3 +64,20 @@ def test_source_files():
         assert provenance["source_data"][name] == digest
     for module in provenance["evaluation_source"]:
         assert hashlib.sha256((ROOT / module["path"]).read_bytes()).hexdigest() == module["sha256"]
+
+
+def test_distribution_export(tmp_path):
+    controls = runpy.run_path(str(ROOT / "website/tools/export_results.py"))
+    controls["build_distributions"](SITE / "crystoria-distributions.csv", tmp_path)
+    for filename in ("crystoria-distributions.csv", "crystoria-distributions.js"):
+        assert (tmp_path / filename).read_bytes() == (SITE / filename).read_bytes()
+
+
+def test_missing_distribution_bins(tmp_path):
+    controls = runpy.run_path(str(ROOT / "website/tools/export_results.py"))
+    path = tmp_path / "incomplete.csv"
+    lines = (SITE / "crystoria-distributions.csv").read_text().splitlines()
+    path.write_text("\n".join(lines[:-1]) + "\n")
+    with pytest.raises(ValueError):
+        controls["build_distributions"](path, tmp_path / "export")
+    assert not (tmp_path / "export").exists()

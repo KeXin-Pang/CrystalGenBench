@@ -21,13 +21,14 @@ CrystalGenBench compares twelve crystal generative models and a conventional tra
 
 | Resource | Access |
 | --- | --- |
-| Source Data for all main and supplementary figures and tables | [Excel workbook](https://github.com/KeXin-Pang/CrystalGenBench/releases/download/v0.1.0/CrystalGenBench_Source_Data.xlsx) · [CSV and crystal structures](https://github.com/KeXin-Pang/CrystalGenBench/releases/download/v0.1.0/CrystalGenBench_Source_Data.zip) · [File index](source-data/#figure-index) |
+| Figures, tables and supplementary records | [Excel workbook](https://github.com/KeXin-Pang/CrystalGenBench/releases/download/v0.1.0/CrystalGenBench_Source_Data.xlsx) · [Complete Source Data](https://github.com/KeXin-Pang/CrystalGenBench/releases/download/v0.1.0/CrystalGenBench_Source_Data.zip) · [File guide](source-data/#supplementary-records) |
+| Reproduce the published results | [Evaluation code](https://github.com/KeXin-Pang/CrystalGenBench/releases/download/v0.1.0/CrystalGenBench_Code.zip) · [Rebuild the website data](source-data/#rebuild-the-website-data) |
 | Results for all thirteen methods | [Unrounded scores, counts and timings](website/dist/data/crystalgenbench-results.csv) · [Field definitions](source-data/#field-definitions) |
 | Crystoria dataset | [Hugging Face](https://huggingface.co/datasets/kexinpang/Crystoria) · [Crystoria repository](https://github.com/KeXin-Pang/Crystoria) · [Split counts](website/dist/data/crystoria-splits.csv) · [Distributions](website/dist/data/crystoria-distributions.csv) |
 
 ## Reproduce the leaderboard
 
-From the repository root with Python 3.11 or later, run
+Use the [Evaluation code](https://github.com/KeXin-Pang/CrystalGenBench/releases/download/v0.1.0/CrystalGenBench_Code.zip) archive or the main branch. From its root, run the following with Python 3.11 or later.
 
 ```bash
 python -m pip install .
@@ -46,7 +47,7 @@ The audit recomputes the scores from counts, effective category counts and activ
 | I · Innovation | Distinct new prototypes per qualified new material |
 | D · Diversity | Geometric mean of four normalized Hill effective counts across chemical and crystallographic descriptors |
 
-The [evaluation modules](src/crystalgenbench/) cover physical screening, structure matching, prototype counting, diversity and synthesis support. [Source provenance](source-provenance.json) records the checksums of the archived implementations. Candidate-level evaluation records are available from the corresponding authors on request.
+The [evaluation modules](src/crystalgenbench/) cover physical screening, structure matching, prototype counting, diversity and synthesis support. [Source provenance](source-provenance.json) records the checksums of the archived implementations. Detailed candidate-level evaluation records are available from the corresponding authors on request.
 
 ## Run the website locally
 
@@ -54,7 +55,7 @@ The [evaluation modules](src/crystalgenbench/) cover physical screening, structu
 python -m http.server 8000 --directory website/dist
 ```
 
-Open [localhost:8000](http://localhost:8000). The [Source Data guide](source-data/#rebuild-the-leaderboard) describes how to rebuild the leaderboard from the published ZIP.
+Open [localhost:8000](http://localhost:8000). The [Source Data guide](source-data/#rebuild-the-website-data) describes how to rebuild the leaderboard and dataset charts from the published ZIP.
 
 ## License
 

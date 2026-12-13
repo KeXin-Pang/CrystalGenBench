@@ -63,12 +63,19 @@
     }
   ],
   "source_data": {
-    "CrystalGenBench_Source_Data.xlsx": "c9583af0293e2764d091a7fa1a6792c58fddfdea0a08bfe30b37640c2437dd9e",
-    "CrystalGenBench_Source_Data.zip": "a1395a1ec3b6cbb892a919b484eb9621b87966b4c0da2ba57d8d6db638c3e84a"
+    "CrystalGenBench_Source_Data.xlsx": "6d6ca408f38052218ee45df6f48b57a970b8b9deea40fd0603080074d6dee69b",
+    "CrystalGenBench_Source_Data.zip": "2c590c921f3d1c4ae952cf6742ad1303abc8e42034eca5f96e7cd5403ba54b7f"
   },
   "website_inputs": {
     "results": "20e3a88ffc63c68e8e92c4d54c4317487f927c659120392eac1b19ad4c510bfd",
     "splits": "d0b652abbb516e04837732d7e6561e878fb6e7dd98066d7982065bf817a6d21b",
     "model_metadata": "617a35c9f8e5e873fe60bb7d32cbb6c3557efa540a564b46606e33e829529cc9"
+  },
+  "crystoria_inputs": {
+    "manifest": "d0db48866903df5a2accd5d007b41d2cf428a47653ed18af8d3164675f1ec387",
+    "selection": "375aff7a48fcb161b3ea35422ff0ac67643bedb11584e902c473aea6c1e0ec85",
+    "train": "d9c2d063eda52a6cf411ad3000598e6712d5dc32b5ddc45e69a85358426b056d",
+    "validation": "57c6670b904049c4985e68b90a93afa1d21f590949c5ab640e73ec4b87c3f97f",
+    "test": "bdec90b722e32962d59416f17e81718bc36bd2be5ce960112b36ee629eeff0d8"
   }
 }
