@@ -508,5 +508,18 @@ document.querySelector(".skip-link").addEventListener("click", event => {
   event.preventDefault();
   find("main").focus();
 });
+const contactMenu = document.querySelector(".contact-menu");
+document.addEventListener("click", event => {
+  if (!contactMenu.contains(event.target) || event.target.closest("a")) contactMenu.open = false;
+});
+document.addEventListener("focusin", event => {
+  if (!contactMenu.contains(event.target)) contactMenu.open = false;
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && contactMenu.open) {
+    contactMenu.open = false;
+    contactMenu.querySelector("summary").focus();
+  }
+});
 renderRoute(Boolean(window.location.hash));
 window.addEventListener("hashchange", () => renderRoute());

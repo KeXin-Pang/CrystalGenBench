@@ -333,17 +333,43 @@ dialog::backdrop { background: rgba(31, 41, 55, 0.35); }
 }
 
 .resource-links { display: flex; align-items: center; gap: 1.1rem; font-size: .84rem; white-space: nowrap; }
-.resource-links a { display: inline-flex; align-items: center; gap: .26rem; color: var(--muted); text-decoration: none; }
+.resource-links a, .contact-menu summary { display: inline-flex; align-items: center; gap: .26rem; color: var(--muted); text-decoration: none; min-height: 2rem; }
 .resource-links a:hover, .resource-links a:focus-visible { color: var(--link); text-decoration: underline; }
 .resource-links svg { width: 1em; height: 1em; }
-@media (max-width: 850px) {
+.contact-menu { position: relative; }
+.contact-menu summary { list-style: none; cursor: pointer; }
+.contact-menu summary::-webkit-details-marker { display: none; }
+.contact-menu summary:hover, .contact-menu[open] summary { color: var(--link); }
+.contact-menu[open] summary svg { transform: rotate(180deg); }
+.contact-options {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + .25rem);
+  right: 0;
+  display: grid;
+  min-width: 11rem;
+  padding: .25rem;
+  border: 1px solid var(--rule);
+  border-radius: .42rem;
+  background: var(--page);
+  box-shadow: 0 4px 14px rgb(41 39 35 / 9%);
+}
+.contact-options a { justify-content: space-between; color: var(--ink); padding: .55rem .65rem; border-radius: .25rem; font-size: .85rem; }
+.contact-options a:hover, .contact-options a:focus-visible { background: var(--surface); text-decoration: none; }
+.contact-options span { color: var(--muted); }
+@media (max-width: 920px) {
+  html { scroll-padding-top: 5.6rem; }
   .header-layout { flex-wrap: wrap; gap: 0; min-height: 0; padding-top: .42rem; }
   .site-header nav { order: 3; width: 100%; justify-content: space-between; gap: .36rem; }
   .site-header nav a { min-height: 2.2rem; }
   .resource-links { font-size: .78rem; gap: .68rem; }
 }
+@media (max-width: 440px) {
+  .resource-links > a:first-child span, .resource-links > a[target] svg { display: none; }
+  .resource-links > a:first-child { width: 1.6rem; justify-content: center; }
+  .resource-links > a:first-child svg { width: 1rem; height: 1rem; }
+}
 @media (max-width: 380px) {
-  .resource-links svg { display: none; }
   .resource-links { gap: .48rem; font-size: .73rem; }
   .brand { font-size: .9rem; }
 }
