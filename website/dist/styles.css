@@ -364,12 +364,18 @@ dialog::backdrop { background: rgba(31, 41, 55, 0.35); }
   .site-header nav a { min-height: 2.2rem; }
   .resource-links { font-size: .78rem; gap: .68rem; }
 }
-@media (max-width: 440px) {
+@media (max-width: 500px) {
   .resource-links > a:first-child span, .resource-links > a[target] svg { display: none; }
   .resource-links > a:first-child { width: 1.6rem; justify-content: center; }
   .resource-links > a:first-child svg { width: 1rem; height: 1rem; }
 }
-@media (max-width: 380px) {
+@media (max-width: 400px) {
   .resource-links { gap: .48rem; font-size: .73rem; }
   .brand { font-size: .9rem; }
+}
+@media (max-width: 360px) {
+  .brand { font-size: .82rem; letter-spacing: -.035em; }
+  .resource-links { gap: .38rem; }
+  .resource-links > a:first-child { width: 1.2rem; }
+  .contact-menu summary { gap: .125rem; }
 }

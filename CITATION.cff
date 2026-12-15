@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use CrystalGenBench, please cite this software."
+message: "If you use CrystalGenBench, please cite the paper below."
 type: software
 title: CrystalGenBench
 version: 0.1.0
@@ -15,3 +15,19 @@ authors:
     given-names: Zhong-Yi
   - family-names: Gao
     given-names: Yan
+preferred-citation:
+  type: article
+  title: "CrystalGenBench: benchmarking crystal generative models for physically viable prototype discovery"
+  authors:
+    - family-names: Pang
+      given-names: Ke-Xin
+    - family-names: Gao
+      given-names: Ze-Feng
+    - family-names: Lu
+      given-names: Zhong-Yi
+    - family-names: Gao
+      given-names: Yan
+  journal: arXiv
+  year: 2026
+  doi: "10.48550/arXiv.2612.22296"
+  url: "https://arxiv.org/abs/2612.22296"

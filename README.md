@@ -6,9 +6,10 @@
 
 <p align="center">
   <a href="https://crstalbench.cn/"><strong>Leaderboard</strong></a> ·
+  <a href="https://arxiv.org/abs/2612.22296">Paper</a> ·
   <a href="source-data/">Source Data</a> ·
   <a href="https://github.com/KeXin-Pang/CrystalGenBench/releases/tag/v0.1.0">Release v0.1.0</a> ·
-  <a href="CITATION.cff">Cite</a>
+  <a href="#citation">Cite</a>
 </p>
 
 **CrystalGenBench: benchmarking crystal generative models for physically viable prototype discovery**
@@ -56,6 +57,22 @@ python -m http.server 8000 --directory website/dist
 ```
 
 Open [localhost:8000](http://localhost:8000). The [Source Data guide](source-data/#rebuild-the-website-data) describes how to rebuild the leaderboard and dataset charts from the published ZIP.
+
+## Citation
+
+If you use CrystalGenBench, please cite [arXiv:2612.22296](https://arxiv.org/abs/2612.22296).
+
+```bibtex
+@misc{pang2026crystalgenbenchbenchmarkingcrystalgenerative,
+  title={{CrystalGenBench}: benchmarking crystal generative models for physically viable prototype discovery},
+  author={Ke-Xin Pang and Ze-Feng Gao and Zhong-Yi Lu and Yan Gao},
+  year={2026},
+  eprint={2612.22296},
+  archivePrefix={arXiv},
+  primaryClass={cond-mat.mtrl-sci},
+  url={https://arxiv.org/abs/2612.22296},
+}
+```
 
 ## License
 
